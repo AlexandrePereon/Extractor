@@ -63,6 +63,7 @@ class Extractor : ModInitializer {
             VillagerData(),
             CustomStats(),
             PoiTypes(),
+            SyncedRegistries(),
             ModClasses(),
             NoiseGeneratorSettingsDump(),
             Stats(),
