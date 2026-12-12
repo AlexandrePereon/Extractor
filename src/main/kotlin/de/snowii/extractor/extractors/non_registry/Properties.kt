@@ -96,8 +96,17 @@ class Properties : Extractor.Extractor {
             }
 
             else -> {
-                // For DirectionProperty or other specialized types
-                propertyJson.addProperty("type", "other")
+                // A mod's own Property subclass (Storage Drawers' `slots`): its values by
+                // the names the property gives them, in its own order, as an enum, so that
+                // a loader can build the block's states.
+                propertyJson.addProperty("type", "enum")
+                val values = JsonArray()
+                @Suppress("UNCHECKED_CAST")
+                val typed = maybeProperty as Property<Comparable<Any>>
+                for (value in typed.possibleValues) {
+                    values.add(typed.getName(value))
+                }
+                propertyJson.add("values", values)
             }
         }
 
