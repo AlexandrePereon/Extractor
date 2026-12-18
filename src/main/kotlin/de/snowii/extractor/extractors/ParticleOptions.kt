@@ -39,11 +39,22 @@ class ParticleOptions : Extractor.Extractor {
         val particlesJson = JsonArray()
         for (particle in BuiltInRegistries.PARTICLE_TYPE) {
             val particleJson = JsonObject()
-            val name = BuiltInRegistries.PARTICLE_TYPE.getKey(particle)!!.path
+            val id = BuiltInRegistries.PARTICLE_TYPE.getKey(particle)!!
+            val name = id.path
             particleJson.addProperty("name", name)
 
             val fieldNames = particle.codec().keys(JsonOps.INSTANCE).map { it.asString }.distinct().toList()
-            val fieldTypes = wireTypes(particle.streamCodec())
+            // A mod's particle may use a stream codec of its own library (Create's catnip
+            // builders): its fields are left out, marked opaque, instead of failing the file.
+            val fieldTypes = try {
+                wireTypes(particle.streamCodec())
+            } catch (e: IllegalStateException) {
+                if (id.namespace == "minecraft") throw e
+                particleJson.addProperty("name", id.toString())
+                particleJson.addProperty("opaque", true)
+                particlesJson.add(particleJson)
+                continue
+            }
             if (fieldNames.size != fieldTypes.size) {
                 error("Particle $name has fields $fieldNames but network types $fieldTypes")
             }

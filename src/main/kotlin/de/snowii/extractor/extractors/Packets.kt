@@ -18,6 +18,12 @@ import net.minecraft.server.MinecraftServer
 
 
 class Packets : Extractor.Extractor {
+    // A vanilla packet is keyed by its path, as Pumpkin's codegen reads it; a mod's own
+    // packet type (Create's protocol packets) by its full id, so that one named like a
+    // vanilla packet (Create's `open_screen`) does not shadow it.
+    private fun key(type: PacketType<*>): String =
+        if (type.id().namespace == "minecraft") type.id().path else type.id().toString()
+
     override fun fileName(): String {
         return "packets.json"
     }
@@ -61,11 +67,11 @@ class Packets : Extractor.Extractor {
             val details = provider.details()
             details.listPackets { type: PacketType<*>, id: Int ->
                 when (details.id().id()) {
-                    "handshake", "handshaking" -> handshakeArray.addProperty(type.id().path, id)
-                    "play" -> playArray.addProperty(type.id().path, id)
-                    "status" -> statusArray.addProperty(type.id().path, id)
-                    "login" -> loginArray.addProperty(type.id().path, id)
-                    "configuration" -> configArray.addProperty(type.id().path, id)
+                    "handshake", "handshaking" -> handshakeArray.addProperty(key(type), id)
+                    "play" -> playArray.addProperty(key(type), id)
+                    "status" -> statusArray.addProperty(key(type), id)
+                    "login" -> loginArray.addProperty(key(type), id)
+                    "configuration" -> configArray.addProperty(key(type), id)
                 }
             }
         }
@@ -92,10 +98,10 @@ class Packets : Extractor.Extractor {
             details.listPackets { type: PacketType<*>, id: Int ->
                 when (details.id().id()) {
                     "handshaking" -> error("Clientbound packet should have no handshake")
-                    "play" -> playArray.addProperty(type.id().path, id)
-                    "status" -> statusArray.addProperty(type.id().path, id)
-                    "login" -> loginArray.addProperty(type.id().path, id)
-                    "configuration" -> configArray.addProperty(type.id().path, id)
+                    "play" -> playArray.addProperty(key(type), id)
+                    "status" -> statusArray.addProperty(key(type), id)
+                    "login" -> loginArray.addProperty(key(type), id)
+                    "configuration" -> configArray.addProperty(key(type), id)
                 }
             }
         }
