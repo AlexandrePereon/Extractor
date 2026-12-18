@@ -64,6 +64,7 @@ class Extractor : ModInitializer {
             CustomStats(),
             PoiTypes(),
             SyncedRegistries(),
+            RegistryTables(),
             ModClasses(),
             NoiseGeneratorSettingsDump(),
             Stats(),
