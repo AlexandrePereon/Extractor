@@ -1,0 +1,39 @@
+# The NeoForge variant of the Extractor (see neoforge/build.gradle.kts). The entry
+# class is a plain javafml mod written in Kotlin; Kotlin for Forge supplies Kotlin's
+# standard library and kotlin-reflect at run time.
+modLoader="javafml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="extractor"
+version="${version}"
+displayName="pumpkin-extractor"
+description="Dumps the running server's registries for Pumpkin."
+
+[[mixins]]
+config="extractor.mixins.json"
+
+[[accessTransformers]]
+file="META-INF/accesstransformer.cfg"
+
+[[dependencies.extractor]]
+modId="neoforge"
+type="required"
+versionRange="[${neoforge_version},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.extractor]]
+modId="minecraft"
+type="required"
+versionRange="[${minecraft_version}]"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.extractor]]
+modId="kotlinforforge"
+type="required"
+versionRange="[${kff_version},)"
+ordering="NONE"
+side="BOTH"

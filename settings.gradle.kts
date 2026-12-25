@@ -12,3 +12,7 @@ pluginManagement {
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
+
+// The NeoForge variant (neoforge/build.gradle.kts): the same extractors on a NeoForge
+// server. Its run task is `:neoforge:runNeoServer`; `runServer` stays Fabric's.
+include("neoforge")

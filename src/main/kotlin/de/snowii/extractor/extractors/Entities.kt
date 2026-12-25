@@ -5,7 +5,6 @@ import com.google.gson.JsonElement
 import com.google.gson.JsonObject
 import com.mojang.serialization.JsonOps
 import de.snowii.extractor.Extractor
-import net.fabricmc.fabric.api.entity.FakePlayer
 import net.minecraft.core.Holder
 import net.minecraft.core.registries.BuiltInRegistries
 import net.minecraft.resources.Identifier
@@ -55,7 +54,7 @@ class Entities : Extractor.Extractor {
 
             // Ignore the spawn checks so peaceful difficulty doesn't drop the monsters.
             val entity = entityType.create(server.overworld(), EntitySpawnRequest(EntitySpawnReason.NATURAL, true))
-            val poseEntity = entity ?: if (entityType == EntityTypes.PLAYER) FakePlayer.get(server.overworld()) else null
+            val poseEntity = entity ?: if (entityType == EntityTypes.PLAYER) Extractor.fakePlayer(server.overworld()) else null
             poseEntity?.let(::poseDimensions)?.let { entityJson.add("poses", it) }
             if (entity != null) {
                 if (entity is LivingEntity) {
