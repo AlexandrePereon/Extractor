@@ -1,0 +1,26 @@
+# The MinecraftForge variant of the Extractor (see forge/build.gradle.kts). The entry class is
+# a plain javafml mod written in Kotlin; Kotlin's standard library and kotlin-reflect come from
+# the run's classpath.
+modLoader="javafml"
+loaderVersion="[0,)"
+license="MIT"
+
+[[mods]]
+modId="extractor"
+version="${version}"
+displayName="pumpkin-extractor"
+description="Dumps the running server's registries for Pumpkin."
+
+[[dependencies.extractor]]
+modId="forge"
+mandatory=true
+versionRange="[${forge_version},)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.extractor]]
+modId="minecraft"
+mandatory=true
+versionRange="[${minecraft_version}]"
+ordering="NONE"
+side="BOTH"

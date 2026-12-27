@@ -14,5 +14,8 @@ plugins {
 }
 
 // The NeoForge variant (neoforge/build.gradle.kts): the same extractors on a NeoForge
-// server. Its run task is `:neoforge:runNeoServer`; `runServer` stays Fabric's.
+// server. Its run task is `:neoforge:runNeoServer`; `:runServer` stays Fabric's.
 include("neoforge")
+// The Forge variant (forge/build.gradle.kts): the same extractors on a MinecraftForge server.
+// Its run task is `:forge:runServer`; Fabric's is called by its path, `:runServer`.
+include("forge")
